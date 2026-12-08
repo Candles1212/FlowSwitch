@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101323">
+  <meta name="description" content="A simple, privacy-minded Google account organizer for quick access to Flow.">
+  <title>FlowSwitch — Account Organizer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="FlowSwitch home"><span class="brand-mark">F</span><span>Flow<span class="accent">Switch</span></span></a>
+      <span class="local-pill"><span class="dot"></span> Local-only</span>
+    </header>
+    <section class="hero" id="top">
+      <div class="eyebrow">YOUR WORKSPACE, ORGANIZED</div>
+      <h1>Switch your <span class="gradient">workflow.</span></h1>
+      <p class="sub">Keep account details organized and open Google Flow or Google's account chooser in a tap.</p>
+      <div class="hero-actions">
+        <a class="button primary" href="https://labs.google/fx/tools/flow" target="_blank" rel="noopener">Open Google Flow <span>↗</span></a>
+        <a class="button secondary" href="https://accounts.google.com/AccountChooser" target="_blank" rel="noopener">Choose Google account <span>↗</span></a>
+      </div>
+    </section>
+    <section class="stats" aria-label="Account overview">
+      <div class="stat"><span class="stat-label">Saved accounts</span><strong id="accountCount">0</strong></div>
+      <div class="stat"><span class="stat-label">Favorites</span><strong id="favoriteCount">0</strong></div>
+      <div class="stat"><span class="stat-label">Storage</span><strong class="small-stat">This device</strong></div>
+    </section>
+    <section class="panel">
+      <div class="section-head"><div><div class="eyebrow">ACCOUNT LIBRARY</div><h2>Your accounts</h2></div><button class="button secondary compact" id="addToggle">＋ Add account</button></div>
+      <div class="add-form hidden" id="addForm">
+        <label>Account label<input id="accountLabel" maxlength="50" placeholder="e.g. Main / Study / Project" autocomplete="off"></label>
+        <label>Gmail address<input id="accountEmail" type="email" maxlength="254" placeholder="name@gmail.com" autocomplete="off"></label>
+        <div class="form-actions"><button class="button primary" id="saveAccount">Save account</button><button class="button ghost" id="cancelAdd">Cancel</button></div>
+        <p class="hint">Only the label and email address are saved. Never enter a password here.</p>
+      </div>
+      <div class="tools"><label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Search accounts…" aria-label="Search accounts"></label><button class="button ghost compact" id="favoritesFilter" aria-pressed="false">☆ Favorites</button></div>
+      <div id="accountList" class="account-list"></div>
+      <div class="empty" id="emptyState"><div class="empty-icon">✦</div><h3>Your list starts here</h3><p>Add an account label and email to keep your workspace tidy.</p><button class="button secondary" id="emptyAdd">Add first account</button></div>
+      <div class="bottom-tools"><button class="text-button" id="exportBtn">Export backup</button><label class="text-button import-label" for="importFile">Import backup<input id="importFile" type="file" accept="application/json,.json"></label><button class="text-button danger-text" id="clearBtn">Clear list</button></div>
+    </section>
+    <section class="notice"><span class="notice-icon">ⓘ</span><div><strong>Sign-in stays with Google</strong><p>FlowSwitch doesn't save passwords, cookies, or login tokens. Account selection and session access are managed by Google and your browser. This organizer does not automate credit usage or bypass service limits.</p></div></section>
+    <footer>FlowSwitch <span>•</span> Simple. Private. Yours.</footer>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
